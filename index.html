@@ -16,31 +16,49 @@
 
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
-    .wrap { width: min(1120px, calc(100% - 2 * clamp(16px, 5vw, 48px))); margin-inline: auto; }
-    header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 20px; }
+    .wrap { width: min(1120px, calc(100% - 2 * clamp(16px, 4vw, 48px))); margin-inline: auto; }
+    header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; padding-block: 14px; }
     header, footer { border-block: 1px solid var(--line); }
     .brand { font: bold 1.4rem Georgia, serif; }
     .label { font-size: .73rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
-    .hero { border-radius: 20px; background: #e4eadc; margin-top: 24px; padding: clamp(24px, 7vw, 72px); }
-    h1 { font: 400 clamp(2.6rem, 7vw, 5rem)/1 Georgia, serif; letter-spacing: -.05em; max-width: 13ch; margin: .22em 0; }
+    .hero { border-radius: 20px; background: #e4eadc; margin-top: 16px; padding: clamp(20px, 5vw, 64px); }
+    h1 { font: 400 clamp(2.25rem, 7vw, 5rem)/1.05 Georgia, serif; letter-spacing: -.05em; max-width: 14ch; margin: .22em 0; }
     .hero p, .card p, footer p { color: var(--muted); }
     .hero p { max-width: 49ch; margin-bottom: 0; }
-    .catalog { padding-block: 38px 52px; }
-    .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 14px; }
-    h2 { font: 400 2rem Georgia, serif; margin: 0; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px; }
+    .catalog { padding-block: clamp(22px, 5vw, 38px) clamp(28px, 6vw, 52px); }
+    .section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; margin-bottom: 14px; }
+    h2 { font: 400 clamp(1.5rem, 5vw, 2rem) Georgia, serif; margin: 0; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fffdf7; color: inherit; text-decoration: none; transition: border-color .2s, box-shadow .2s; }
-    .card:hover { border-color: #527254; box-shadow: 0 8px 26px #2033271a; }
     .card:focus-visible { outline: 3px solid #527254; outline-offset: 3px; }
-    .card svg { display: block; width: 100%; aspect-ratio: 8 / 5; }
-    .details { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 18px; }
+    .card svg { display: block; width: 100%; aspect-ratio: 2 / 1; }
+    .details { display: flex; flex: 1; flex-direction: column; padding: 16px; }
     h3 { margin: 0; font: bold 1.25rem Georgia, serif; }
     .card p { margin: 6px 0 14px; }
     .price { margin-top: auto; font-weight: 700; }
-    .action { display: inline-block; margin-top: 12px; padding: 8px 12px; border-radius: 8px; background: #29553b; color: #fff; font-size: .9rem; font-weight: 650; }
-    .card:hover .action { background: #183e29; }
+    .action { display: grid; place-items: center; min-height: 48px; margin-top: 12px; padding: 8px 12px; border-radius: 8px; background: #29553b; color: #fff; text-align: center; font-weight: 650; }
+    .card:active .action { background: #183e29; }
     footer .wrap { padding-block: 14px; }
     footer p { font-size: .88rem; margin: 0; }
+
+    @media (min-width: 37.5rem) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card svg { aspect-ratio: 8 / 5; }
+    }
+
+    @media (min-width: 56.25rem) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+      .details { padding: 18px; }
+    }
+
+    @media (hover: hover) {
+      .card:hover { border-color: #527254; box-shadow: 0 8px 26px #2033271a; }
+      .card:hover .action { background: #183e29; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -51,13 +69,13 @@
     <section class="hero" aria-labelledby="intro">
       <span class="label">Kitchen appliances</span>
       <h1 id="intro">Equip your kitchen.</h1>
-      <p>Browse sample stoves, chimneys, and other kitchen appliances. Pick a product to ask about availability and delivery on WhatsApp.</p>
+      <p>Browse stoves, chimneys, and more. Tap a product to enquire on WhatsApp.</p>
     </section>
     <section class="catalog" aria-labelledby="collection">
       <div class="section-heading"><h2 id="collection">Kitchen appliances</h2><span class="label">03 items</span></div>
       <div class="grid">
         <a class="card" data-enquiry target="_blank" rel="noopener" aria-labelledby="stove-action stove-name">
-          <svg viewBox="0 0 320 200" aria-hidden="true">
+          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <path fill="#eadbd2" d="M0 0h320v200H0z"/>
             <ellipse cx="160" cy="155" rx="115" ry="12" fill="#d9c3b6"/>
             <path d="M49 117h222v24q0 9-9 9H58q-9 0-9-9z" fill="#28312d"/>
@@ -87,7 +105,7 @@
           </div>
         </a>
         <a class="card" data-enquiry target="_blank" rel="noopener" aria-labelledby="chimney-action chimney-name">
-          <svg viewBox="0 0 320 200" aria-hidden="true">
+          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <path fill="#dce6d5" d="M0 0h320v200H0z"/>
             <path d="M0 147h320M0 174h320M53 147v27m53-27v27m54-27v27m54-27v27m53-27v27" stroke="#c6d5be" stroke-width="2"/>
             <rect x="131" y="33" width="58" height="62" rx="3" fill="#788780"/>
@@ -109,7 +127,7 @@
           </div>
         </a>
         <a class="card" data-enquiry target="_blank" rel="noopener" aria-labelledby="mixer-action mixer-name">
-          <svg viewBox="0 0 320 200" aria-hidden="true">
+          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <path fill="#eae1ca" d="M0 0h320v200H0z"/>
             <ellipse cx="160" cy="163" rx="77" ry="10" fill="#d8cbb1"/>
             <path d="M181 65h17q12 0 12 13v13q0 14-14 14h-17" fill="none" stroke="#34463f" stroke-width="8" stroke-linejoin="round"/>
